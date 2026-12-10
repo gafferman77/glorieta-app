@@ -1,14 +1,13 @@
 // Remito por enlace no adivinable: consulta exclusiva, sin credenciales ni escritura.
 // Un enlace compartido permite ver su contenido; evitar datos sensibles en las notas.
-import { createClient } from "jsr:@supabase/supabase-js@2";
-const CORS={"Access-Control-Allow-Origin":"https://gafferman77.github.io","Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"content-type","Content-Type":"application/json;charset=utf-8","Cache-Control":"no-store","Vary":"Origin"};
+const CORS={"Access-Control-Allow-Origin":(Deno.env.get("GLORIETA_ORIGIN") || "https://glorieta.portalroots.com"),"Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"content-type","Content-Type":"application/json;charset=utf-8","Cache-Control":"no-store","Vary":"Origin"};
 const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:CORS});
-const db=createClient(Deno.env.get("SUPABASE_URL")||"",Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"",{auth:{persistSession:false,autoRefreshToken:false}});
-Deno.serve(async req=>{
+const db = (globalThis as any).glorietaRootsDb;
+export async function handle(req: Request) {
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
  if(req.method!=="GET")return reply({error:"Solo lectura"},405);
  const origin=req.headers.get("origin");
- if(origin && origin!=="https://gafferman77.github.io")return reply({error:"Origen no permitido"},403);
+ if(origin && origin!==(Deno.env.get("GLORIETA_ORIGIN") || "https://glorieta.portalroots.com"))return reply({error:"Origen no permitido"},403);
  const u=new URL(req.url),id=u.searchParams.get("id")||"";
  try{
   if(u.searchParams.get("list")==="1"){
@@ -25,4 +24,4 @@ Deno.serve(async req=>{
   if(error||!data)return reply({error:"Remito no encontrado o todavía en borrador"},404);
   return reply({remito:data});
  }catch(e){console.error("remito read error",e);return reply({error:"No se pudo abrir el remito"},503)}
-});
+}

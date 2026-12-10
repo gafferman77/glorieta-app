@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}th{backgr
 @media print{body{background:#fff}.toolbar{display:none}.sheet{box-shadow:none;margin:0;max-width:none;padding:15mm 13mm;min-height:0}.disclaimer{margin-top:25px}@page{size:A4;margin:8mm}}
 </style></head><body><div class="toolbar" id="toolbar"><a href="./monitor.html#remitos">← Volver al Monitor</a><button id="print" class="main" type="button">Imprimir / Guardar PDF</button><button id="share" type="button">Compartir enlace</button><button id="wa" type="button">WhatsApp</button></div><main id="sheet" class="sheet"><p>Cargando remito...</p></main>
 <script>
-const API="https://czvchpltqyjqyopiiinl.supabase.co/functions/v1/glorieta-remito";
+const API="/functions/v1/glorieta-remito";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n=x=>Number(x).toLocaleString("es-AR",{maximumFractionDigits:2});
 let remito=null;

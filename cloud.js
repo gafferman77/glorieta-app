@@ -2,7 +2,7 @@
  * Los datos se guardan exclusivamente en Supabase, nunca en localStorage.
  * El código compartido se recuerda solo en esta pestaña (sessionStorage).
  */
-const API='https://czvchpltqyjqyopiiinl.supabase.co/functions/v1/glorieta-api';
+const API='/functions/v1/glorieta-api';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let items=[],movements=[],view='home',query='',selected=null,editing=null,imageData='',imageIsNew=false;

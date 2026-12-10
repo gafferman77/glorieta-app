@@ -1,10 +1,9 @@
-import { createClient } from "jsr:@supabase/supabase-js@2";
-const ORIGIN="https://gafferman77.github.io";
+const ORIGIN=(Deno.env.get("GLORIETA_ORIGIN") || "https://glorieta.portalroots.com");
 const headers={"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"POST,OPTIONS","Access-Control-Allow-Headers":"content-type","Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin"};
 const reply=(obj:unknown,status=200)=>new Response(JSON.stringify(obj),{status,headers});
-const db=createClient(Deno.env.get("SUPABASE_URL")||"",Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"",{auth:{persistSession:false,autoRefreshToken:false}});
+const db = (globalThis as any).glorietaRootsDb;
 const val=(s:unknown,n:number)=>String(s??"").trim().slice(0,n);
-Deno.serve(async req=>{
+export async function handle(req: Request) {
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(req.method!=="POST")return reply({error:"Método no permitido"},405);
  if(req.headers.get("origin")!==ORIGIN)return reply({error:"Origen no permitido"},403);
@@ -35,4 +34,4 @@ Deno.serve(async req=>{
   if(saveError)throw saveError;
   return reply({ok:true,numero:data.numero});
  }catch(e){return reply({error:e instanceof Error?e.message:"No se pudo enviar el pedido"},400)}
-});
+}

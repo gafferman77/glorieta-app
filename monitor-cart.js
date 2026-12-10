@@ -1,6 +1,6 @@
 /* MONITOR GLORIETA | Carrito de pedidos. No descuenta inventario. */
 (()=>{
-const ENDPOINT="https://czvchpltqyjqyopiiinl.supabase.co/functions/v1/glorieta-pedido";
+const ENDPOINT="/functions/v1/glorieta-pedido";
 const cart=new Map();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

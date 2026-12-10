@@ -2,7 +2,7 @@
    OCR de fotos se procesa localmente en el navegador y siempre es revisable.
 */
 let remitoActual=null,remitoFoto=null,remitoFotoNueva=null,remitoFotoEliminada=false,remitoLineas=[],remitoBusy=false;
-const remitoLink=id=>"https://gafferman77.github.io/glorieta-app/remito.html?id="+encodeURIComponent(id);
+const remitoLink=id=>new URL("remito.html?id="+encodeURIComponent(id),location.href).href;
 const remitoNumero=n=>"REM-"+String(n).padStart(5,"0");
 const autorizantesGlorieta=["Gabriel Carrizo","Yamila Fernández","Fabián Cabrera"];
 const opcionesAutorizantes=actual=>'<option value="">Seleccionar autorizante…</option>'+autorizantesGlorieta.map(x=>'<option value="'+esc(x)+'" '+(actual===x?"selected":"")+'>'+esc(x)+'</option>').join("");

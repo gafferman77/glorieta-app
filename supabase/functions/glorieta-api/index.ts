@@ -1,7 +1,6 @@
 // Glorieta V1 — Supabase Edge Function (not active until deployed).
 // Shared access code is a SERVER secret. No service_role key in GitHub Pages.
-import { createClient } from "jsr:@supabase/supabase-js@2";
-const ORIGIN = "https://gafferman77.github.io";
+const ORIGIN = (Deno.env.get("GLORIETA_ORIGIN") || "https://glorieta.portalroots.com");
 const headers = { "Access-Control-Allow-Origin": ORIGIN, "Access-Control-Allow-Headers": "content-type,x-glorieta-key", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin", "Content-Type": "application/json", "Cache-Control": "no-store" };
 const respond = (data: unknown, status=200) => new Response(JSON.stringify(data),{status,headers});
 const unauthorized = () => respond({error:"Sesión vencida o correo y contraseña incorrectos"},401);
@@ -25,7 +24,7 @@ async function currentStaff(req:Request){
  return {display_name:person?.display_name||""};
 }
 
-const db=createClient(Deno.env.get("SUPABASE_URL")||"",Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"",{auth:{persistSession:false,autoRefreshToken:false}});
+const db = (globalThis as any).glorietaRootsDb;
 async function imageUrl(path:string|null){
  if(!path)return null;
  const {data}=await db.storage.from("glorieta-photos").createSignedUrl(path,3600);
@@ -39,7 +38,7 @@ function validItem(p:any){
  if(!name||!code||!unit||!Number.isFinite(qty)||qty<0||qty>1000000)throw Error("Datos obligatorios inválidos");
  const category=max(p.category,30)||"Varios"; if(!["Deportes","Farmacia","Librería","Taller","Juegos","Varios"].includes(category))throw Error("Categoría inválida"); return {name,code,quantity:qty,unit,category,operator:max(p.operator,100),color:nullable(p.color,80),package_size:nullable(p.package_size,80),expiration_date:p.expiration_date||null,location:nullable(p.location,120),notes:nullable(p.notes,500)};
 }
-Deno.serve(async req=>{
+export async function handle(req: Request) {
  if(req.method==="OPTIONS")return new Response(null,{headers});
  if(req.method!=="POST")return respond({error:"Método no permitido"},405);
  if(req.headers.get("origin")!==ORIGIN)return respond({error:"Origen no permitido"},403);
@@ -250,4 +249,4 @@ Deno.serve(async req=>{
   }
   return respond({error:"Operación desconocida"},400);
  }catch(e){return respond({error:ERROR(e)},400)}
-});
+}

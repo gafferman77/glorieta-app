@@ -269,8 +269,8 @@ body{background:#001a2c}.frame{background:linear-gradient(150deg,#021d32,#00233a
 </div></div></div>
 <script>
 "use strict";
-const ENDPOINT="https://czvchpltqyjqyopiiinl.supabase.co/functions/v1/glorieta-monitor";
-const REMITO_ENDPOINT="https://czvchpltqyjqyopiiinl.supabase.co/functions/v1/glorieta-remito";
+const ENDPOINT="/functions/v1/glorieta-monitor";
+const REMITO_ENDPOINT="/functions/v1/glorieta-remito";
 const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const numberFormat=new Intl.NumberFormat("es-AR",{maximumFractionDigits:2});

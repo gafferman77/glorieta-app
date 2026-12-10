@@ -1,7 +1,6 @@
 // GLORIETA · Monitor público de solo lectura.
 // No permite crear, editar, eliminar ni consultar movimientos o responsables.
-import { createClient } from "jsr:@supabase/supabase-js@2";
-const ALLOWED_ORIGIN="https://gafferman77.github.io";
+const ALLOWED_ORIGIN=(Deno.env.get("GLORIETA_ORIGIN") || "https://glorieta.portalroots.com");
 const cors={
  "Access-Control-Allow-Origin":ALLOWED_ORIGIN,
  "Access-Control-Allow-Methods":"GET, OPTIONS",
@@ -11,8 +10,8 @@ const cors={
  "Content-Type":"application/json; charset=utf-8"
 };
 const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:cors});
-const db=createClient(Deno.env.get("SUPABASE_URL")||"",Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"",{auth:{persistSession:false,autoRefreshToken:false}});
-Deno.serve(async req=>{
+const db = (globalThis as any).glorietaRootsDb;
+export async function handle(req: Request) {
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  if(req.method!=="GET")return reply({error:"Solo lectura"},405);
  // Protege contra usos accidentales desde otros sitios; no constituye autenticación.
@@ -37,4 +36,4 @@ Deno.serve(async req=>{
   console.error("Monitor read failure",e);
   return reply({error:"No se pudo consultar el inventario"},503);
  }
-});
+}
