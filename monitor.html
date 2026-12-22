@@ -191,12 +191,23 @@ body{background:#001a2c}.frame{background:linear-gradient(150deg,#021d32,#00233a
 .footer{display:flex;flex-direction:column;gap:5px;align-items:center;border-top:1px solid #7895a4;color:#d8e4ec;font-size:clamp(11px,2.6vw,15px);margin-top:38px;padding:19px 0 26px}
 .footer strong{font-size:clamp(20px,4vw,28px);color:#fff}.footer em{margin-top:7px;font-size:clamp(10px,2.4vw,13px)}
 @media(max-width:650px){.content{padding:0 12px 30px}.head{grid-template-columns:37px 1fr 37px}.head .brand-logo{width:106px;height:106px}.head h1{font-size:34px}.home-actions{gap:10px}.home-action{min-height:133px}.home-categories{gap:8px}.home-category{min-height:109px;border-radius:13px}.home-category span{font-size:40px}}
+
+/* Detalle navideño temporal en el logo, sin alterar el archivo de identidad */
+.holiday-logo-wrap{position:relative;display:block;width:clamp(99px,18vw,136px);height:clamp(99px,18vw,136px);flex-shrink:0}
+.holiday-logo-wrap .brand-logo{display:block;width:100%;height:100%}
+.holiday-hat{position:absolute;z-index:2;top:-8px;right:8px;width:22px;height:22px;transform:rotate(24deg);pointer-events:none}
+.holiday-hat:before{content:"";position:absolute;left:1px;top:2px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:23px solid #d92f35;filter:drop-shadow(0 1px 1px #001a2c)}
+.holiday-hat:after{content:"";position:absolute;top:0;right:-1px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:-8px 19px 0 1px #fff}
+.head.compact .holiday-logo-wrap{width:55px;height:55px}
+.head.compact .holiday-hat{transform:scale(.72) rotate(24deg);transform-origin:top right}
+@media(max-width:650px){.holiday-logo-wrap{width:106px;height:106px}}
+
 </style></head>
 <body><div class="frame"><div class="board"><div class="content">
 <header class="head" id="monitor-header">
 <button type="button" class="home-icon" id="monitor-home" aria-label="Volver al inicio">☰</button>
 <div class="head-copy">
-<img class="brand-logo" src="./glorieta-icon-192.png" alt="Logo original del edificio de GLORIETA">
+<span class="holiday-logo-wrap"><img class="brand-logo" src="./glorieta-icon-192.png" alt="Logo original del edificio de GLORIETA"><span class="holiday-hat" aria-hidden="true"></span></span>
 <h1>GLORIETA</h1><div class="brand-stroke" aria-hidden="true"></div><p class="subtitle">MONITOR</p>
 </div>
 <button type="button" class="home-icon" id="monitor-help" aria-label="Información del Monitor">☉</button>
